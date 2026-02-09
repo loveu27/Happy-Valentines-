@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Valentines, my love!!!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #ffd3e0, #ff9a9e);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 1.8rem;
+      padding: 1rem;
+      text-shadow: 1px 1px 2px #e57373;
+      z-index: 2;
+    }
+
+    .prompt {
+      background: #fff0f5;
+      color: #5c3d4d;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 90%;
+      width: 400px;
+      z-index: 3;
+      font-size: 1.1rem;
+    }
+
+    .btns {
+      margin-top: 1rem;
+    }
+
+    .btns button {
+      margin: 0.5rem;
+      padding: 0.6rem 1.4rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff8fa3;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btns button:hover {
+      background-color: #ff6883;
+    }
+
+    .message {
+      color: #d81b60;
+      font-weight: bold;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .letter {
+      display: none;
+      background: #fff0f5;
+      color: #5c3d4d;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 90%;
+      width: 400px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.3rem;
+      line-height: 1.6;
+      text-align: left;
+      overflow-y: auto;
+      max-height: 60vh;
+      margin-top: 2rem;
+      z-index: 3;
+      animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff5ca8;
+      transform: rotate(-45deg);
+      animation: float 6s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff5ca8;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1) rotate(-45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5) rotate(-45deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      .prompt {
+        font-size: 1rem;
+        padding: 1.2rem;
+      }
+
+      .btns button {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Open this.💖</h1>
+
+ <div class="prompt" id="prompt">
+  <p>Would you like to open this letter?❤️</p>
+  <div class="btns" id="buttons">
+    <button onclick="openLetter()">Yes 💌</button>
+  </div>
+</div>
+
+  <div class="letter" id="letter"></div>
+
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="music.mp3" type="audio/mp3" />
+    Your browser does not support the audio tag.
+  </audio>
+
+  <script>
+    function showTryAgain() {
+      const msg = document.getElementById('message');
+      msg.style.display = 'block';
+      const noBtn = document.getElementById('noBtn');
+      noBtn.style.display = 'none';
+      setTimeout(() => {
+        msg.style.display = 'none';
+        const buttons = document.getElementById('buttons');
+        buttons.innerHTML = `
+          <button onclick="openLetter()">Yes 💌</button>
+          <button onclick="openLetter()">Yes 💌</button>
+        `;
+      }, 2000);
+    }
+
+    function openLetter() {
+      document.getElementById('prompt').style.display = 'none';
+
+      const music = document.getElementById('bgMusic');
+      if (music && typeof music.play === 'function') {
+        music.play().then(() => {
+          console.log('Music started');
+        }).catch(err => {
+          alert("Tap the screen to enable music 💖");
+        });
+      }
+
+      const letter = document.getElementById('letter');
+      letter.style.display = 'block';
+      letter.innerHTML = `
+        <p>My love, Puma</p>
+        <p>As Valentine’s Day is coming, I wanted to write the words that I am usually too shy to say out loud.</p>
+        <p>Thank you for being with me in the most important moment of my life. During the long hours of birth, you never left my side even for a second. Your warm words, your gentle hands, and your strength gave me the power to keep going when I felt I could not. I will carry that memory in my heart forever. In that moment, I saw not only a strong man, but the most caring and beautiful soul. You made me fall in love with you all over again.</p>
+        <p>You look strong and serious with your beard, but inside you are soft, warm, and full of love. I see how deeply you love your mother, and it makes me feel so lucky because you give that same pure love to me. You try every day to make me smile and surprise me, even on ordinary days. Because of you, love feels gentle, safe, and real.</p>
+        <p>Sometimes I worry that I don’t give you enough attention. I am often tired because I am a new mum, a new wife, and a new version of myself. Sometimes I feel like I am doing everything wrong, and that thought drains my energy. But when I see you, I feel calm, rested, and loved. You never leave me angry or lonely. You always care about how I feel. This gives me the strength to become a good mum, a good wife, and a strong woman. This is only one season of our life. I will grow into these roles, and our baby will grow too. Time will pass, and one day it will be just you and me again—walking side by side, growing old together, still choosing each other every day. My life is with you.</p>
+        <p>I also want to tell you something important. I know you are a poetic soul. Life has been busy, and you have been carrying many worries for our family. But you are special too. I want you to remember yourself, to care for your own heart, and to love yourself the way we love you. You are someone’s precious child, and I hope you will always be gentle and kind to yourself. Seeing you happy will make me happy too. Please remember this, my love—you are home for us.</p>
+        <p>You have done so many brave things that not everyone can do. To me, you are a hero. Sometimes I feel small standing next to your strength, but at the same time I feel the greatest peace. The happiest thought in my heart is that our child has a father like you. That is the most beautiful gift in her life—and the best gift I could ever give her is you. You are the best thing that has ever happened in my life.</p>
+        <p>Thank you for being my partner, my strength, my safe place, and my forever.</p>
+        <p>Happy Valentine’s Day, my love.</p> 
+        <p>Forever yours, Jumahai❤️❤️❤️</p>
+
+      `;
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
